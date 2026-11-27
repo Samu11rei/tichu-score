@@ -36,3 +36,11 @@
 @keyframes firework-burst{0%{opacity:0;transform:scale(.1) rotate(-30deg)}25%{opacity:1;transform:scale(1.35) rotate(15deg)}65%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(1.8) rotate(35deg)}}
 @keyframes sparkle-pop{0%{opacity:0;transform:scale(.1) rotate(0)}35%{opacity:1;transform:scale(1.4) rotate(80deg)}100%{opacity:0;transform:scale(.4) rotate(160deg)}}
 @media(prefers-reduced-motion:reduce){.announcer-image,.cheer-hand,.firecracker,.firework,.sparkle{animation:none!important}.cheer-hand,.firecracker,.firework,.sparkle{display:none}}
+.score-entry{display:grid;grid-template-columns:minmax(90px,.75fr) minmax(0,1.25fr);gap:8px;align-items:center}.score-entry select{width:100%;min-width:0;border:1px solid #344b67;background:#0d1a2b;color:var(--text);padding:12px 8px;border-radius:12px;font-size:12px}.score-entry input[readonly]{opacity:.78}.event-preview{font-size:11px;color:var(--muted);padding:8px}.history-item .btn{margin-top:10px}
+/* 3D-Siegesfigur: ganze Figur sichtbar, mit Hüpfen und Jubel */
+.announcer{grid-template-columns:minmax(135px,.9fr) 1.1fr;}
+.announcer-image-wrap{height:220px;aspect-ratio:auto;background:radial-gradient(ellipse at 50% 65%,#f8d98b 0%,#fff4d8 55%,transparent 72%);box-shadow:none;border-radius:12px;overflow:visible;display:flex;align-items:center;justify-content:center;}
+.announcer-image{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 9px 6px #17233844);animation:mascot-spin 1.35s cubic-bezier(.3,.75,.25,1) .15s both,mascot-hop .75s ease-in-out 1.55s infinite;}
+@keyframes mascot-spin{0%{transform:rotate(0) scale(.72)}18%{transform:rotate(-14deg) scale(1.06)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes mascot-hop{0%,100%{transform:translateY(0) rotate(0) scale(1)}30%{transform:translateY(-19px) rotate(-7deg) scale(1.03)}55%{transform:translateY(1px) rotate(5deg) scale(.98)}78%{transform:translateY(-11px) rotate(-3deg) scale(1.02)}}
+@media(max-width:380px){.announcer{grid-template-columns:1fr}.announcer-image-wrap{height:220px;width:100%}.announcer-copy h2{font-size:16px}}
